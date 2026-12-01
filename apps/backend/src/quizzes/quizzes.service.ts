@@ -3,13 +3,13 @@ import { CreateQuizDto } from './dto/create-quiz.dto.js';
 import { UpdateQuizDto } from './dto/update-quiz.dto.js';
 
 @Injectable()
-export class QuizService {
+export class QuizzesService {
   create(createQuizDto: CreateQuizDto) {
     return 'This action adds a new quiz';
   }
 
   findAll() {
-    return `This action returns all quiz`;
+    return `This action returns all quizzes`;
   }
 
   findOne(id: number) {

@@ -1,34 +1,34 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
-import { QuizService } from './quiz.service.js';
+import { QuizzesService } from './quizzes.service.js';
 import { CreateQuizDto } from './dto/create-quiz.dto.js';
 import { UpdateQuizDto } from './dto/update-quiz.dto.js';
 
-@Controller('quiz')
-export class QuizController {
-  constructor(private readonly quizService: QuizService) {}
+@Controller('quizzes')
+export class QuizzesController {
+  constructor(private readonly quizzesService: QuizzesService) {}
 
   @Post()
   create(@Body() createQuizDto: CreateQuizDto) {
-    return this.quizService.create(createQuizDto);
+    return this.quizzesService.create(createQuizDto);
   }
 
   @Get()
   findAll() {
-    return this.quizService.findAll();
+    return this.quizzesService.findAll();
   }
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.quizService.findOne(+id);
+    return this.quizzesService.findOne(+id);
   }
 
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateQuizDto: UpdateQuizDto) {
-    return this.quizService.update(+id, updateQuizDto);
+    return this.quizzesService.update(+id, updateQuizDto);
   }
 
   @Delete(':id')
   remove(@Param('id') id: string) {
-    return this.quizService.remove(+id);
+    return this.quizzesService.remove(+id);
   }
 }
