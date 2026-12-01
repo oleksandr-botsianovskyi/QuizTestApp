@@ -18,7 +18,9 @@ exist, so they will not overwrite your local settings.
 
 Open the frontend at [http://localhost:3000](http://localhost:3000) and the API
 at [http://localhost:3001](http://localhost:3001). PostgreSQL is available on
-`localhost:5432`.
+`localhost:5432`. Compose binds PostgreSQL only to the local loopback interface;
+the example credentials and Compose setup are for local development, not public
+deployments.
 
 The root `.env` configures Docker Compose: PostgreSQL credentials, host ports,
 and the frontend origin allowed by the backend. `apps/backend/.env` supplies
