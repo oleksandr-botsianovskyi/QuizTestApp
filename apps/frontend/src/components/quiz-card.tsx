@@ -19,7 +19,9 @@ export function QuizCard({ quiz, onDeleted }: QuizCardProps) {
         >
           {quiz.title}
         </Link>
-        <p className="mt-1 text-sm text-gray-600">Запитань: {questionCount}</p>
+        <p className="mt-1 text-sm text-gray-600">
+          Questions: {questionCount}
+        </p>
       </div>
       <DeleteQuizButton quizId={quiz.id} onDeleted={onDeleted} />
     </article>

@@ -47,23 +47,21 @@ export default function QuizzesPage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-6 py-12">
       <header className="mb-6 flex items-center justify-between gap-4">
-        <h1 className="text-3xl font-semibold">Квізи</h1>
+        <h1 className="text-3xl font-semibold">Quizzes</h1>
         <Link
           href="/create"
           className="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
         >
-          Створити квіз
+          Create quiz
         </Link>
       </header>
 
       {isLoading ? (
-        <p>Завантаження квізів...</p>
+        <p>Loading quizzes...</p>
       ) : hasError ? (
-        <p role="alert">
-          Не вдалося завантажити квізи. Спробуйте ще раз пізніше.
-        </p>
+        <p role="alert">Could not load quizzes. Please try again later.</p>
       ) : quizzes.length === 0 ? (
-        <p>Поки що квізів немає.</p>
+        <p>No quizzes yet.</p>
       ) : (
         <ul className="space-y-3">
           {quizzes.map((quiz) => (

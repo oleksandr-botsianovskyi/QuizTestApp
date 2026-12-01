@@ -42,14 +42,14 @@ export default function QuizDetailsPage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-6 py-12">
       <Link href="/quizzes" className="text-blue-700 hover:underline">
-        Назад до квізів
+        Back to quizzes
       </Link>
 
       {isLoading ? (
-        <p className="mt-6">Завантаження квізу...</p>
+        <p className="mt-6">Loading quiz...</p>
       ) : hasError || !quiz ? (
         <p className="mt-6" role="alert">
-          Не вдалося завантажити квіз.
+          Could not load this quiz.
         </p>
       ) : (
         <>
@@ -70,7 +70,7 @@ export default function QuizDetailsPage() {
               ))}
             </ol>
           ) : (
-            <p>У цьому квізі ще немає запитань.</p>
+            <p>This quiz has no questions yet.</p>
           )}
         </>
       )}

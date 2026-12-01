@@ -13,7 +13,7 @@ export function DeleteQuizButton({ quizId, onDeleted }: DeleteQuizButtonProps) {
   const [hasError, setHasError] = useState(false);
 
   async function handleDelete() {
-    if (!window.confirm("Видалити цей квіз?")) {
+    if (!window.confirm("Are you sure you want to delete this quiz?")) {
       return;
     }
 
@@ -39,11 +39,11 @@ export function DeleteQuizButton({ quizId, onDeleted }: DeleteQuizButtonProps) {
         disabled={isDeleting}
         className="rounded-lg border border-red-300 px-3 py-2 text-red-700 hover:bg-red-50 disabled:opacity-50"
       >
-        {isDeleting ? "Видаляємо..." : "Видалити"}
+        {isDeleting ? "Deleting..." : "Delete"}
       </button>
       {hasError && (
         <p role="alert" className="mt-1 text-sm text-red-700">
-          Не вдалося видалити квіз.
+          Failed to delete the quiz.
         </p>
       )}
     </div>
