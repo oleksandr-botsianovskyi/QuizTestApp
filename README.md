@@ -5,15 +5,26 @@ Monorepo with a Next.js frontend, NestJS backend, and PostgreSQL database.
 ## Develop locally
 
 ```sh
-cp .env.example .env
+cp -n .env.example .env
+cp -n backend/.env.example backend/.env
 pnpm install
 pnpm db:up
 pnpm dev
 ```
 
+The `cp -n` commands create the local files only when they do not already
+exist, so they will not overwrite your local settings.
+
 Open the frontend at [http://localhost:3000](http://localhost:3000) and the API
 at [http://localhost:3001](http://localhost:3001). PostgreSQL is available on
-`localhost:5432`; connection settings are in `.env`.
+`localhost:5432`.
+
+The root `.env` configures Docker Compose: PostgreSQL credentials and the host
+ports for the database, backend, and frontend. `backend/.env` supplies
+`DATABASE_URL` to Prisma CLI commands run from the backend. Keep the database
+credentials and port in both files in sync if you change the defaults.
+Environment files are ignored by Git; commit only the `.env.example` files.
+The frontend currently does not require its own environment variables.
 
 Turborepo starts both apps in parallel. Use `Ctrl+C` to stop them.
 Its built-in terminal UI is enabled for task output and log selection.
@@ -24,7 +35,9 @@ Its built-in terminal UI is enabled for task output and log selection.
 pnpm dev:docker
 ```
 
-Compose starts PostgreSQL and both apps with source mounted for hot reload.
+Create the root `.env` from `.env.example` first if you need to customize
+credentials or host ports. Compose starts PostgreSQL and both apps with source
+mounted for hot reload.
 Use `Ctrl+C` to stop the services. `pnpm down` stops and removes the containers
 while keeping the database volume.
 
