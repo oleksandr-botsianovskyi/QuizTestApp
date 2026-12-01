@@ -7,6 +7,7 @@ Monorepo with a Next.js frontend, NestJS backend, and PostgreSQL database.
 ```sh
 cp -n .env.example .env
 cp -n apps/backend/.env.example apps/backend/.env
+cp -n apps/frontend/.env.example apps/frontend/.env
 pnpm install
 pnpm db:up
 pnpm dev
@@ -19,12 +20,16 @@ Open the frontend at [http://localhost:3000](http://localhost:3000) and the API
 at [http://localhost:3001](http://localhost:3001). PostgreSQL is available on
 `localhost:5432`.
 
-The root `.env` configures Docker Compose: PostgreSQL credentials and the host
-ports for the database, backend, and frontend. `apps/backend/.env` supplies
-`DATABASE_URL` to Prisma CLI commands run from the backend. Keep the database
-credentials and port in both files in sync if you change the defaults.
+The root `.env` configures Docker Compose: PostgreSQL credentials, host ports,
+and the frontend origin allowed by the backend. `apps/backend/.env` supplies
+`DATABASE_URL` to Prisma CLI commands and `FRONTEND_URL` for local CORS.
+`apps/frontend/.env` supplies `NEXT_PUBLIC_API_URL`, the API address used by the
+browser. Keep the database credentials and port in both database configuration
+files in sync if you change the defaults. When developing locally, the default
+API URL and frontend origin are `http://localhost:3001` and
+`http://localhost:3000`.
+
 Environment files are ignored by Git; commit only the `.env.example` files.
-The frontend currently does not require its own environment variables.
 
 Turborepo starts both apps in parallel. Use `Ctrl+C` to stop them.
 Its built-in terminal UI is enabled for task output and log selection.
