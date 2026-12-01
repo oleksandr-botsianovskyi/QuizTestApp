@@ -6,7 +6,7 @@ Monorepo with a Next.js frontend, NestJS backend, and PostgreSQL database.
 
 ```sh
 cp -n .env.example .env
-cp -n backend/.env.example backend/.env
+cp -n apps/backend/.env.example apps/backend/.env
 pnpm install
 pnpm db:up
 pnpm dev
@@ -20,7 +20,7 @@ at [http://localhost:3001](http://localhost:3001). PostgreSQL is available on
 `localhost:5432`.
 
 The root `.env` configures Docker Compose: PostgreSQL credentials and the host
-ports for the database, backend, and frontend. `backend/.env` supplies
+ports for the database, backend, and frontend. `apps/backend/.env` supplies
 `DATABASE_URL` to Prisma CLI commands run from the backend. Keep the database
 credentials and port in both files in sync if you change the defaults.
 Environment files are ignored by Git; commit only the `.env.example` files.
@@ -33,7 +33,7 @@ Its built-in terminal UI is enabled for task output and log selection.
 
 The backend provides Prisma through the global `PrismaService`, backed by the
 PostgreSQL adapter. The client is generated automatically before backend
-development and builds. Models live in `backend/prisma/schema.prisma`.
+development and builds. Models live in `apps/backend/prisma/schema.prisma`.
 
 Create and apply a development migration after changing the schema:
 

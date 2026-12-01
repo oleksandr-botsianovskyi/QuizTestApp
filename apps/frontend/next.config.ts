@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 
 const nextConfig: NextConfig = {
   turbopack: {
-    root: resolve(import.meta.dirname, ".."),
+    root: resolve(import.meta.dirname, "../.."),
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],

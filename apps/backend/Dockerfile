@@ -5,8 +5,8 @@ WORKDIR /app
 RUN corepack enable
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-COPY backend/package.json ./backend/package.json
-COPY frontend/package.json ./frontend/package.json
+COPY apps/backend/package.json ./apps/backend/package.json
+COPY apps/frontend/package.json ./apps/frontend/package.json
 RUN pnpm install --frozen-lockfile
 
 COPY . .

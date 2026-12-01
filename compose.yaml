@@ -18,7 +18,7 @@ services:
   backend:
     build:
       context: .
-      dockerfile: backend/Dockerfile
+      dockerfile: apps/backend/Dockerfile
     environment:
       PORT: 3001
       DATABASE_URL: postgresql://${POSTGRES_USER:-quiz}:${POSTGRES_PASSWORD:-quiz_dev_password}@db:5432/${POSTGRES_DB:-quiz}
@@ -30,13 +30,13 @@ services:
     volumes:
       - .:/app
       - /app/node_modules
-      - /app/backend/node_modules
-      - /app/frontend/node_modules
+      - /app/apps/backend/node_modules
+      - /app/apps/frontend/node_modules
 
   frontend:
     build:
       context: .
-      dockerfile: frontend/Dockerfile
+      dockerfile: apps/frontend/Dockerfile
     depends_on:
       - backend
     ports:
@@ -45,8 +45,8 @@ services:
     volumes:
       - .:/app
       - /app/node_modules
-      - /app/backend/node_modules
-      - /app/frontend/node_modules
+      - /app/apps/backend/node_modules
+      - /app/apps/frontend/node_modules
 
 volumes:
   postgres_data:
