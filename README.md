@@ -37,9 +37,8 @@ pnpm dev:docker
 
 Create the root `.env` from `.env.example` first if you need to customize
 credentials or host ports. Compose starts PostgreSQL and both apps with source
-mounted for hot reload.
-Use `Ctrl+C` to stop the services. `pnpm down` stops and removes the containers
-while keeping the database volume.
+mounted for hot reload, then returns to the shell. Use `pnpm down` to stop and
+remove the containers while keeping the database volume.
 
 ## Tasks
 
