@@ -91,11 +91,11 @@ only.
 
 ## API endpoints
 
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| `POST` | `/quizzes` | Create a quiz with questions and options. |
-| `GET` | `/quizzes` | List quizzes with their question counts. |
-| `GET` | `/quizzes/:id` | Get a quiz with its questions and options. |
+| Method   | Endpoint       | Description                                      |
+| -------- | -------------- | ------------------------------------------------ |
+| `POST`   | `/quizzes`     | Create a quiz with questions and options.        |
+| `GET`    | `/quizzes`     | List quizzes with their question counts.         |
+| `GET`    | `/quizzes/:id` | Get a quiz with its questions and options.       |
 | `DELETE` | `/quizzes/:id` | Delete a quiz and its related questions/options. |
 
 The API is available at `http://localhost:3001`. Boolean questions require
@@ -169,10 +169,13 @@ To delete the database volume as well, run `docker compose down -v`.
 ## Quality checks
 
 ```sh
+pnpm format
+pnpm format:check
 pnpm lint
 pnpm test
 pnpm build
 ```
 
-`pnpm test` runs the backend test suite. The backend formatter can be run with
-`pnpm --filter backend format`.
+`pnpm format` formats the repository's supported files with Prettier and formats
+the Prisma schema with Prisma's formatter. `pnpm format:check` verifies
+Prettier-supported files. `pnpm test` runs the backend test suite.

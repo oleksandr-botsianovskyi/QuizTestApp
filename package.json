@@ -9,11 +9,14 @@
     "build": "turbo run build",
     "lint": "turbo run lint",
     "test": "turbo run test",
+    "format": "prettier --write . --ignore-unknown && pnpm --filter backend exec prisma format --config prisma7.config.ts",
+    "format:check": "prettier --check . --ignore-unknown",
     "db:up": "docker compose up -d db",
     "db:down": "docker compose stop db",
     "down": "docker compose down"
   },
   "devDependencies": {
+    "prettier": "^3.10.1",
     "turbo": "^2.11.13"
   }
 }

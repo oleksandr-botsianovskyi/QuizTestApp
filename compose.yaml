@@ -10,7 +10,8 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      test:
+        ["CMD-SHELL", 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
       interval: 5s
       timeout: 5s
       retries: 10
@@ -42,7 +43,17 @@ services:
       - backend
     ports:
       - "${FRONTEND_PORT:-3000}:3000"
-    command: ["pnpm", "--filter", "frontend", "exec", "next", "dev", "--hostname", "0.0.0.0"]
+    command:
+      [
+        "pnpm",
+        "--filter",
+        "frontend",
+        "exec",
+        "next",
+        "dev",
+        "--hostname",
+        "0.0.0.0",
+      ]
     volumes:
       - .:/app
       - /app/node_modules

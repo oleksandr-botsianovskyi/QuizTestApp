@@ -13,7 +13,7 @@ export function QuizCard({ quiz, onDeleted }: QuizCardProps) {
   return (
     <article className="group flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-violet-200 hover:shadow-xl hover:shadow-slate-900/5">
       <header className="flex items-start justify-between gap-4">
-        <div className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 text-lg font-bold text-white shadow-md shadow-violet-500/20">
+        <div className="grid h-11 w-11 place-items-center rounded-xl bg-linear-to-br from-violet-500 to-indigo-600 text-lg font-bold text-white shadow-md shadow-violet-500/20">
           Q
         </div>
         <DeleteQuizButton quizId={quiz.id} onDeleted={onDeleted} />
