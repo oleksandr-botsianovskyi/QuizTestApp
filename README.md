@@ -29,6 +29,20 @@ The frontend currently does not require its own environment variables.
 Turborepo starts both apps in parallel. Use `Ctrl+C` to stop them.
 Its built-in terminal UI is enabled for task output and log selection.
 
+## Prisma
+
+The backend provides Prisma through the global `PrismaService`, backed by the
+PostgreSQL adapter. The client is generated automatically before backend
+development and builds. Models live in `backend/prisma/schema.prisma`.
+
+Create and apply a development migration after changing the schema:
+
+```sh
+pnpm --filter backend prisma:migrate --name init
+```
+
+Use a different migration name in place of `init` for later schema changes.
+
 ## Run everything in Docker
 
 ```sh
