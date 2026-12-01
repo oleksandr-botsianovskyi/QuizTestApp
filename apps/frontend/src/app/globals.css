@@ -1,1 +1,22 @@
 @import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  background: #f7f8fc;
+}
+
+body {
+  color: #172033;
+  background:
+    radial-gradient(
+      circle at 10% -10%,
+      rgb(196 181 253 / 22%),
+      transparent 32rem
+    ),
+    #f7f8fc;
+}
+
+::selection {
+  color: #312e81;
+  background: #ddd6fe;
+}

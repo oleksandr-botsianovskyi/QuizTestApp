@@ -35,9 +35,15 @@ export interface CreateQuizOption {
   isCorrect: boolean;
 }
 
+export interface CreateQuizQuestion {
+  text: string;
+  type: QuestionType;
+  options?: CreateQuizOption[];
+}
+
 export interface CreateQuizPayload {
   title: string;
-  questions: CreateQuizOption[];
+  questions: CreateQuizQuestion[];
 }
 
 export async function getQuizzes(): Promise<Quiz[]> {
